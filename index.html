@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZA Tax, Bonus &amp; Bond Scenario Lab (2026/2027 SARS Tables)</title>
+  <meta name="description" content="Instant 2026/2027 South African PAYE take-home pay, December bonus tax shock, SARS RA refund maximizer, and 10.75% prime home-loan simulator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar no-print">
+      <div class="brand">
+        <div class="brand-mark">ZA</div>
+        <div class="brand-text">
+          <div class="brand-name">Tax Lab</div>
+          <div class="brand-meta">2026 / 2027</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Simulator Modules">
+        <div class="nav-section-label">Modules</div>
+        <button class="nav-tab active" data-tab="tabSalary" type="button">
+          <span class="nav-num">01</span>
+          <span class="nav-text">Take-Home &amp; Bonus</span>
+        </button>
+        <button class="nav-tab" data-tab="tabRA" data-pro="true" type="button">
+          <span class="nav-num">02</span>
+          <span class="nav-text">SARS RA Refund</span>
+          <span class="lock-tag">PRO</span>
+        </button>
+        <button class="nav-tab" data-tab="tabBond" data-pro="true" type="button">
+          <span class="nav-num">03</span>
+          <span class="nav-text">Bond vs. TFSA</span>
+          <span class="lock-tag">PRO</span>
+        </button>
+        <button class="nav-tab" data-tab="tabOffer" data-pro="true" type="button">
+          <span class="nav-num">04</span>
+          <span class="nav-text">Job Offer Compare</span>
+          <span class="lock-tag">PRO</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pro-badge" id="proStatusBadge">FREE TIER • PRO R99</div>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-text">
+          <div class="brand-pill">2026/2027 SARS Tax Year · Prime 10.75%</div>
+          <h1>ZA Tax, Bonus &amp; Bond Scenario Lab</h1>
+          <p>Live South African PAYE, December bonus shock, 28 Feb RA tax-back &amp; bond payoff simulator.</p>
+        </div>
+        <div class="status-bar no-print">
+          <button class="btn btn-outline btn-sm" id="printPdfBtn" type="button">Export PDF</button>
+          <button class="btn btn-outline btn-sm" id="demoToggleBtn" type="button">Creator Preview Mode</button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- =====================================================================
+             TAB 1: FREE TAKE-HOME PAY & DECEMBER BONUS SHOCK CALCULATOR
+             ===================================================================== -->
+        <section class="tab-panel active" id="tabSalary">
+          <div class="layout-grid">
+            <div class="card">
+              <h2>Monthly Salary &amp; Bonus Inputs</h2>
+              <p class="subtext">Uses official 2026/2027 SARS brackets (R99,000 threshold, R17,820 rebate, R376/mo medical credits).</p>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="salGross">Monthly Gross Salary</label>
+                  <span class="live-val" id="salGrossVal">R35,000/mo</span>
+                </div>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">R</span>
+                  <input type="number" id="salGross" value="35000" min="0" max="500000" step="500">
+                </div>
+                <input type="range" id="salGrossRange" value="35000" min="5000" max="150000" step="500">
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="salBonus">Annual / December Bonus</label>
+                  <span class="live-val" id="salBonusVal">R25,000</span>
+                </div>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">R</span>
+                  <input type="number" id="salBonus" value="25000" min="0" max="1000000" step="1000">
+                </div>
+                <input type="range" id="salBonusRange" value="25000" min="0" max="150000" step="1000">
+              </div>
+
+              <div class="field">
+                <div class="field-head">
+                  <label for="salPension">Monthly Pension / RA Contribution</label>
+                  <span class="live-val" id="salPensionVal">R0/mo</span>
+                </div>
+                <div class="input-wrap has-prefix">
+                  <span class="prefix">R</span>
+                  <input type="number" id="salPension" value="0" min="0" max="35833" step="250">
+                </div>
+                <input type="range" id="salPensionRange" value="0" min="0" max="15000" step="250">
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <div class="field-head"><label for="salMed">Medical Aid Members</label></div>
+                  <select id="salMed">
+                    <option value="0">None (0 members)</option>
+                    <option value="1" selected>Main member only (1)</option>
+                    <option value="2">Member + 1 dependant (2)</option>
+                    <option value="3">Member + 2 dependants (3)</option>
+                    <option value="4">Member + 3 dependants (4)</option>
+                    <option value="5">Member + 4 dependants (5)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <div class="field-head"><label for="salAge">Age Bracket</label></div>
+                  <select id="salAge">
+                    <option value="under65" selected>Under 65</option>
+                    <option value="65to74">65 – 74</option>
+                    <option value="75plus">75 and older</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2>Your 2026/2027 Net Payslip &amp; Bonus Impact</h2>
+              <p class="subtext">Instant breakdown of what lands in your bank account vs. SARS.</p>
+
+              <div class="hero-metric">
+                <div class="lbl">Regular Monthly Take-Home Pay</div>
+                <div class="big" id="resNetMonthly">R28,672</div>
+                <div class="note" id="resNetNote">Marginal bracket: 31% • Effective annual tax rate: 17.6%</div>
+              </div>
+
+              <div class="kpi-grid">
+                <div class="kpi">
+                  <div class="k-lbl">Monthly PAYE Tax</div>
+                  <div class="k-val danger" id="resMonthlyPAYE">R6,151</div>
+                </div>
+                <div class="kpi">
+                  <div class="k-lbl">Monthly UIF (Capped)</div>
+                  <div class="k-val" id="resMonthlyUIF">R177</div>
+                </div>
+                <div class="kpi">
+                  <div class="k-lbl">Net Bonus In Pocket</div>
+                  <div class="k-val good" id="resBonusNet">R17,250</div>
+                </div>
+                <div class="kpi">
+                  <div class="k-lbl">Bonus Lost to SARS</div>
+                  <div class="k-val danger" id="resBonusTax">R7,750 (31.0%)</div>
+                </div>
+              </div>
+
+              <div class="bar-track">
+                <div class="bar-seg" id="barNet" style="background:#10B981;width:80%"></div>
+                <div class="bar-seg" id="barPAYE" style="background:#EF4444;width:18%"></div>
+                <div class="bar-seg" id="barOther" style="background:#F59E0B;width:2%"></div>
+              </div>
+              <div class="legend">
+                <span><i class="dot" style="background:#10B981"></i>Take-Home</span>
+                <span><i class="dot" style="background:#EF4444"></i>PAYE</span>
+                <span><i class="dot" style="background:#F59E0B"></i>UIF + Pension</span>
+              </div>
+
+              <table class="breakdown-table">
+                <tr><td>Monthly Gross Salary</td><td id="tblGross">R35,000</td></tr>
+                <tr><td>Pre-Tax Pension / RA Deduction</td><td id="tblPension">-R0</td></tr>
+                <tr><td>Section 6A Medical Tax Credit</td><td id="tblMedCredit">+R376 credit</td></tr>
+                <tr><td>Monthly PAYE Payable</td><td id="tblPAYE">-R6,151</td></tr>
+                <tr><td>Employee UIF (1% up to R17,712)</td><td id="tblUIF">-R177</td></tr>
+                <tr class="total"><td>Net Monthly Cash In Bank</td><td id="tblNet">R28,672</td></tr>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: SARS RA REFUND MAXIMIZER (PRO UNLOCK)
+             ===================================================================== -->
+        <section class="tab-panel" id="tabRA">
+          <div class="lock-wrapper">
+            <div class="paywall-card">
+              <div class="paywall-inner">
+                <h3>Unlock All 3 Optimization Labs — R99 Once-Off</h3>
+                <p>See exact Rand strategies before the 28 February 2027 SARS deadline and export a clean PDF action plan.</p>
+                <ul class="paywall-list">
+                  <li><b>SARS RA Refund Maximizer:</b> Calculate exact cash SARS owes you back.</li>
+                  <li><b>Bond vs. TFSA Simulator:</b> Compare 10.75% prime interest saved vs. R46k/yr tax-free investing.</li>
+                  <li><b>Job Offer / CTC Comparator:</b> Compare net cash across competing packages.</li>
+                </ul>
+                <a class="btn btn-gold paystack-cta" href="#" target="_blank" rel="noopener">Unlock Full Simulator — R99</a>
+                <form class="code-row unlock-code-form">
+                  <input type="text" placeholder="Enter unlock code" aria-label="Unlock code">
+                  <button class="btn btn-primary" type="submit">Activate</button>
+                </form>
+                <div class="msg"></div>
+              </div>
+            </div>
+
+            <div class="locked-content layout-grid">
+              <div class="card">
+                <h2>28 Feb 2027 SARS Refund Maximizer</h2>
+                <p class="subtext">2026/2027 deduction cap is 27.5% of taxable income up to R430,000/year.</p>
+
+                <div class="field">
+                  <div class="field-head"><label for="raAnnualIncome">Total Annual Taxable Income (Salary + Bonus)</label></div>
+                  <div class="input-wrap has-prefix">
+                    <span class="prefix">R</span>
+                    <input type="number" id="raAnnualIncome" value="445000" min="0" step="5000">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-head"><label for="raExisting">Existing Annual Pension / RA Contributions</label></div>
+                  <div class="input-wrap has-prefix">
+                    <span class="prefix">R</span>
+                    <input type="number" id="raExisting" value="0" min="0" step="1000">
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-head">
+                    <label for="raExtra">Top-Up RA Lump Sum Before 28 Feb 2027</label>
+                    <span class="live-val" id="raExtraVal">R15,000</span>
+                  </div>
+                  <div class="input-wrap has-prefix">
+                    <span class="prefix">R</span>
+                    <input type="number" id="raExtra" value="15000" min="0" max="430000" step="1000">
+                  </div>
+                  <input type="range" id="raExtraRange" value="15000" min="0" max="120000" step="1000">
+                </div>
+              </div>
+
+              <div class="card">
+                <h2>Your Projected SARS Cash Refund</h2>
+                <p class="subtext">Amount SARS refunds to your bank account when you file your 2027 ITR12 return.</p>
+
+                <div class="hero-metric">
+                  <div class="lbl">Estimated Cash Refund From SARS</div>
+                  <div class="big" id="resRARefund">R4,650</div>
+                  <div class="note" id="resRANote">SARS pays back 31.0% of your contribution after 28 Feb 2027 filing</div>
+                </div>
+
+                <div class="kpi-grid">
+                  <div class="kpi">
+                    <div class="k-lbl">True Out-of-Pocket Cost</div>
+                    <div class="k-val good" id="resRANetCost">R10,350</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k-lbl">Remaining 27.5% Cap Room</div>
+                    <div class="k-val" id="resRARoom">R122,375</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k-lbl">Deductible This Tax Year</div>
+                    <div class="k-val" id="resRAAllowable">R15,000</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k-lbl">Rollover to Next Year</div>
+                    <div class="k-val" id="resRAExcess">R0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: HOME LOAN VS. TFSA SIMULATOR (PRO UNLOCK)
+             ===================================================================== -->
+        <section class="tab-panel" id="tabBond">
+          <div class="lock-wrapper">
+            <div class="paywall-card">
+              <div class="paywall-inner">
+                <h3>Unlock Bond vs. TFSA Wealth Lab — R99</h3>
+                <p>Test how extra monthly payments at 10.75% prime compare against South Africa's new R46,000/yr TFSA limit.</p>
+                <a class="btn btn-gold paystack-cta" href="#" target="_blank" rel="noopener">Unlock Full Simulator — R99</a>
+                <form class="code-row unlock-code-form">
+                  <input type="text" placeholder="Enter unlock code" aria-label="Unlock code">
+                  <button class="btn btn-primary" type="submit">Activate</button>
+                </form>
+                <div class="msg"></div>
+              </div>
+            </div>
+
+            <div class="locked-content layout-grid">
+              <div class="card">
+                <h2>Home Loan vs. TFSA Parameters</h2>
+                <p class="subtext">Default rate set to current SARB Prime Lending Rate (10.75%). TFSA annual cap: R46,000/yr.</p>
+
+                <div class="field">
+                  <div class="field-head"><label for="bondAmount">Outstanding Home Loan Balance</label></div>
+                  <div class="input-wrap has-prefix">
+                    <span class="prefix">R</span>
+                    <input type="number" id="bondAmount" value="1200000" min="50000" step="25000">
+                  </div>
+                </div>
+
+                <div class="row-2">
+                  <div class="field">
+                    <div class="field-head">
+                      <label for="bondRate">Interest Rate (%)</label>
+                      <span class="live-val" id="bondRateVal">10.75%</span>
+                    </div>
+                    <input type="number" id="bondRate" value="10.75" min="5" max="20" step="0.25">
+                  </div>
+                  <div class="field">
+                    <div class="field-head"><label for="bondYears">Remaining Term</label></div>
+                    <select id="bondYears">
+                      <option value="10">10 Years</option>
+                      <option value="15">15 Years</option>
+                      <option value="20" selected>20 Years</option>
+                      <option value="25">25 Years</option>
+                      <option value="30">30 Years</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <div class="field-head">
+                    <label for="bondExtra">Extra Monthly Cash Available</label>
+                    <span class="live-val" id="bondExtraVal">R1,500/mo</span>
+                  </div>
+                  <div class="input-wrap has-prefix">
+                    <span class="prefix">R</span>
+                    <input type="number" id="bondExtra" value="1500" min="0" max="50000" step="250">
+                  </div>
+                  <input type="range" id="bondExtraRange" value="1500" min="0" max="15000" step="250">
+                </div>
+              </div>
+
+              <div class="card">
+                <h2>Interest Saved vs. Tax-Free Growth</h2>
+                <p class="subtext">Guaranteed tax-free return on bond interest saved vs. 10.5% p.a. equity TFSA projection.</p>
+
+                <div class="hero-metric">
+                  <div class="lbl">Guaranteed Bond Interest Saved</div>
+                  <div class="big" id="resBondSaved">R528,410</div>
+                  <div class="note" id="resBondNote">Cuts 5.3 years (64 months) off your home loan</div>
+                </div>
+
+                <div class="kpi-grid">
+                  <div class="kpi">
+                    <div class="k-lbl">Standard Bond Repayment</div>
+                    <div class="k-val" id="resBondBasePay">R12,183/mo</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k-lbl">Accelerated Repayment</div>
+                    <div class="k-val good" id="resBondNewPay">R13,683/mo</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k-lbl">Parallel TFSA Portfolio</div>
+                    <div class="k-val good" id="resTFSABalance">R634,200</div>
+                  </div>
+                  <div class="kpi">
+                    <div class="k-lbl">100% Tax-Free Gain</div>
+                    <div class="k-val" id="resTFSAGain">R370,200 over 14.7 yrs</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: SIDE-BY-SIDE JOB OFFER / CTC COMPARATOR (PRO UNLOCK)
+             ===================================================================== -->
+        <section class="tab-panel" id="tabOffer">
+          <div class="lock-wrapper">
+            <div class="paywall-card">
+              <div class="paywall-inner">
+                <h3>Unlock Side-by-Side Offer Comparator — R99</h3>
+                <p>Compare Cost-to-Company packages with pension splits, medical aid deductions, and travel allowances.</p>
+                <a class="btn btn-gold paystack-cta" href="#" target="_blank" rel="noopener">Unlock Full Simulator — R99</a>
+                <form class="code-row unlock-code-form">
+                  <input type="text" placeholder="Enter unlock code" aria-label="Unlock code">
+                  <button class="btn btn-primary" type="submit">Activate</button>
+                </form>
+                <div class="msg"></div>
+              </div>
+            </div>
+
+            <div class="locked-content">
+              <div class="hero-metric">
+                <div class="lbl">Net Cash Winner</div>
+                <div class="big" id="resOfferWinner">Offer B puts R1,840/mo more cash in your bank</div>
+                <div class="note" id="resOfferNote">Total wealth difference (cash + pension): +R3,840/mo</div>
+              </div>
+
+              <div class="layout-grid">
+                <div class="card">
+                  <h2>Offer A (Current / Baseline)</h2>
+                  <div class="field">
+                    <div class="field-head"><label for="offACTC">Monthly Cost-to-Company (CTC)</label></div>
+                    <div class="input-wrap has-prefix"><span class="prefix">R</span><input type="number" id="offACTC" value="40000" step="500"></div>
+                  </div>
+                  <div class="row-2">
+                    <div class="field">
+                      <div class="field-head"><label for="offAPension">Pension % of CTC</label></div>
+                      <input type="number" id="offAPension" value="5" min="0" max="27.5" step="0.5">
+                    </div>
+                    <div class="field">
+                      <div class="field-head"><label for="offAMedCost">Medical Aid (R/mo)</label></div>
+                      <input type="number" id="offAMedCost" value="2800" min="0" step="100">
+                    </div>
+                  </div>
+                  <div class="row-2">
+                    <div class="field">
+                      <div class="field-head"><label for="offAMedCount">Med Members</label></div>
+                      <input type="number" id="offAMedCount" value="1" min="0" max="10">
+                    </div>
+                    <div class="field">
+                      <div class="field-head"><label for="offATravel">Travel Allow (R/mo)</label></div>
+                      <input type="number" id="offATravel" value="0" min="0" step="500">
+                    </div>
+                  </div>
+                  <div class="kpi-grid" style="margin-top:14px">
+                    <div class="kpi"><div class="k-lbl">Offer A Net Cash</div><div class="k-val good" id="resOfferACash">R29,120/mo</div></div>
+                    <div class="kpi"><div class="k-lbl">Offer A PAYE</div><div class="k-val danger" id="resOfferAPaye">R5,903/mo</div></div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <h2>Offer B (New Package)</h2>
+                  <div class="field">
+                    <div class="field-head"><label for="offBCTC">Monthly Cost-to-Company (CTC)</label></div>
+                    <div class="input-wrap has-prefix"><span class="prefix">R</span><input type="number" id="offBCTC" value="45000" step="500"></div>
+                  </div>
+                  <div class="row-2">
+                    <div class="field">
+                      <div class="field-head"><label for="offBPension">Pension % of CTC</label></div>
+                      <input type="number" id="offBPension" value="7.5" min="0" max="27.5" step="0.5">
+                    </div>
+                    <div class="field">
+                      <div class="field-head"><label for="offBMedCost">Medical Aid (R/mo)</label></div>
+                      <input type="number" id="offBMedCost" value="2800" min="0" step="100">
+                    </div>
+                  </div>
+                  <div class="row-2">
+                    <div class="field">
+                      <div class="field-head"><label for="offBMedCount">Med Members</label></div>
+                      <input type="number" id="offBMedCount" value="1" min="0" max="10">
+                    </div>
+                    <div class="field">
+                      <div class="field-head"><label for="offBTravel">Travel Allow (R/mo)</label></div>
+                      <input type="number" id="offBTravel" value="4000" min="0" step="500">
+                    </div>
+                  </div>
+                  <div class="kpi-grid" style="margin-top:14px">
+                    <div class="kpi"><div class="k-lbl">Offer B Net Cash</div><div class="k-val good" id="resOfferBCash">R31,480/mo</div></div>
+                    <div class="kpi"><div class="k-lbl">Offer B PAYE</div><div class="k-val danger" id="resOfferBPaye">R7,168/mo</div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <p class="disclaimer">
+          Calculated using published 2026/2027 SARS individual tax tables (1 March 2026 – 28 February 2027) and SARB prime rate benchmarks. For scenario modeling and educational planning only; confirm final eFiling figures with a registered tax practitioner.
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="./tax-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
