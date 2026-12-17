@@ -1,0 +1,38 @@
+{
+  "businessName": "Your Workshop Name",
+  "tagline": "Tell us about your car and get your quote on WhatsApp.",
+  "whatsappNumber": "27000000000",
+  "accent": "#E8590C",
+  "googleReviewLink": "https://search.google.com/local/writereview?placeid=REPLACE_ME",
+  "trust": ["Free quote", "Takes under a minute", "No sign-up"],
+  "footer": "Your details go straight to the workshop's WhatsApp. Nothing is stored on this page.",
+  "steps": [
+    {
+      "title": "Your vehicle",
+      "fields": [
+        { "id": "make", "label": "Make", "type": "select", "required": true,
+          "options": ["Audi","BMW","Chevrolet","Ford","Honda","Hyundai","Isuzu","Kia","Mahindra","Mazda","Mercedes-Benz","Nissan","Renault","Suzuki","Toyota","Volkswagen","Other"] },
+        { "id": "model", "label": "Model", "type": "text", "required": true, "placeholder": "e.g. Polo Vivo" },
+        { "id": "year", "label": "Year", "type": "text", "inputmode": "numeric", "placeholder": "e.g. 2016", "pattern": "^(19|20)\\d{2}$" }
+      ]
+    },
+    {
+      "title": "What does it need?",
+      "fields": [
+        { "id": "service", "label": "Service or issue", "type": "chips", "required": true, "summaryLabel": "Needs",
+          "options": ["Minor service","Major service","Brakes","Diagnostics","Suspension","Clutch","Aircon","Other"] },
+        { "id": "notes", "label": "Anything else we should know?", "type": "textarea", "placeholder": "Strange noises, warning lights, last service date…" }
+      ]
+    },
+    {
+      "title": "When and where?",
+      "fields": [
+        { "id": "day", "label": "Preferred day", "type": "chips", "required": true, "summaryLabel": "Preferred day",
+          "options": ["As soon as possible","This week","Next week","Saturday"] },
+        { "id": "suburb", "label": "Your suburb", "type": "select", "required": true,
+          "options": ["Centurion","Hatfield","Menlo Park","Brooklyn","Waterkloof","Lynnwood","Silverton","Montana","Pretoria North","Pretoria CBD","Other"] },
+        { "id": "name", "label": "Your name", "type": "text", "required": true, "autocomplete": "given-name" }
+      ]
+    }
+  ]
+}
