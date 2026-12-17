@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome</title>
+<meta name="theme-color" content="#101B26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@85..100,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .links{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+  .link{display:block;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:14px;padding:18px;background:var(--paper)}
+  .link:hover{border-color:var(--accent)}
+  .link:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .link strong{display:block;font-size:1.15rem;font-weight:800;font-stretch:90%}
+  .link span{display:block;color:var(--muted);margin-top:4px}
+  .link.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .link.main span{color:inherit;opacity:.9}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <h1 id="biz-name">Welcome</h1>
+    <p id="biz-tagline">Quotes and reviews, straight to WhatsApp.</p>
+  </div>
+</header>
+
+<main class="card">
+  <ul class="links">
+    <li><a class="link main" href="quote.html"><strong>Request a quote</strong><span>Answer three quick questions and send them to us on WhatsApp.</span></a></li>
+    <li><a class="link" href="assets/review-helper.html"><strong>Ask for a review</strong><span>For the owner: send a customer a Google review link after a job.</span></a></li>
+  </ul>
+</main>
+
+<script>
+fetch("config/business-workshop.json")
+  .then((r) => r.ok ? r.json() : Promise.reject())
+  .then((c) => {
+    if (c.accent) document.documentElement.style.setProperty("--accent", c.accent);
+    document.getElementById("biz-name").textContent = c.businessName;
+    if (c.tagline) document.getElementById("biz-tagline").textContent = c.tagline;
+    document.title = c.businessName;
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>
