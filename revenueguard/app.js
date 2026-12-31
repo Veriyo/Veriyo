@@ -29,8 +29,10 @@ function renderReport(){
  const site=sites.find(s=>s.id===selectedSite);
  const latest=scans.find(s=>s.site_id===selectedSite);
  if(!site || !latest){$("scan-report").innerHTML='<p class="empty">Select a scanned website or run your first scan.</p>';return;}
- const r=latest.report||{},score=r.score, acc=r.accessibility;
- let out='<strong>'+clean(site.name)+'</strong><p class="muted">'+clean(r.audited_url||site.url)+'</p><div class="summary"><span class="score '+(score<50?"bad":"ok")+'">'+(score??"—")+'</span><div><strong>Mobile performance / 100</strong><small class="muted">Accessibility: '+(acc??"—")+'/100 · Google Lighthouse</small></div></div>';
+ const r=latest.report||{},score=r.score, acc=r.accessibility, basic=r.mode==="basic";
+ let out='<strong>'+clean(site.name)+'</strong><p class="muted">'+clean(r.audited_url||site.url)+'</p>';
+ if(basic)out+='<div class="issue"><span class="tag">BASIC CHECK</span><strong>Public-page check completed</strong><p>'+clean(r.note||"Google PageSpeed was unavailable; limited HTTP and HTML checks were saved.")+'</p></div>';
+ out+='<div class="summary"><span class="score '+(typeof score==="number"?(score<50?"bad":"ok"):"")+'">'+(score??"—")+'</span><div><strong>'+(basic?"HTTP / HTML inspection":"Mobile performance / 100")+'</strong><small class="muted">'+(basic?"No Lighthouse or Core Web Vitals score measured":"Accessibility: "+(acc??"—")+"/100 · Google Lighthouse")+'</small></div></div>';
  out+='<div class="report-grid">'+(r.metrics||[]).map(m=>'<div class="metric"><small>'+clean(m.label)+'</small><b>'+clean(m.value)+'</b></div>').join("")+'</div>';
  out+='<h3>Evidence-based findings ('+(r.findings||[]).length+')</h3>';
  out+=(r.findings||[]).map(f=>'<div class="issue"><span class="tag '+clean(f.priority)+'">'+clean(f.priority)+'</span><strong>'+clean(f.title)+'</strong><p>'+clean(f.detail)+'</p><small class="muted">'+clean(f.evidence)+'</small> <button class="small" data-action="task-from-finding" data-key="'+clean(f.id)+'">Create task</button></div>').join("")||'<p class="muted">No listed issues in this limited diagnostic.</p>';
@@ -55,7 +57,7 @@ async function scan(id){
  const {data,error}=await client.functions.invoke("revenueguard-scan",{body:{site_id:id}});
  if(error){let detail;try{detail=await error.context?.json()}catch{};throw new Error(detail?.error||error.message)}
  if(data?.error)throw new Error(data.error);
- message("Mobile diagnostic saved");await refresh();
+ message(data?.scan?.report?.mode==="basic"?"Basic checks saved. Google mobile scoring is temporarily unavailable.":"Mobile Lighthouse scan saved.");await refresh();
  }catch(e){fail(e)}finally{working=false;renderSites()}
 }
 document.addEventListener("DOMContentLoaded",async()=>{
